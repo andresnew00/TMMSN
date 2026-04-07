@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Texas Marine Mammal Stranding Network – Join the Tide Keepers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #0a3d5c;
+    --tide: #1a6b8a;
+    --seafoam: #3dbdad;
+    --sand: #f5efe6;
+    --salt: #ffffff;
+    --deep: #061e2e;
+    --coral: #e05a3a;
+    --gold: #d4a836;
+    --mist: #e8f4f8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--salt);
+    color: var(--deep);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(6,30,46,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(61,189,173,0.2);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--salt);
+    line-height: 1.2;
+  }
+
+  .logo-text span {
+    display: block;
+    font-size: 0.65rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    color: var(--seafoam);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .header-cta {
+    background: var(--seafoam);
+    color: var(--deep);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .header-cta:hover { background: #4dd0be; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.squarespace-cdn.com/content/v1/5de95a842e569e1111d536de/1582120168942-QIBLN5LH58QQE5SUFICJ/DSC_1607.jpg');
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.05);
+    animation: slowZoom 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes slowZoom {
+    from { transform: scale(1.05); }
+    to   { transform: scale(1.12); }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(6,30,46,0.88) 0%, rgba(10,61,92,0.75) 60%, rgba(26,107,138,0.5) 100%);
+  }
+
+  .wave-bottom {
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    padding: 9rem 2.5rem 6rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: none; }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(61,189,173,0.15);
+    border: 1px solid rgba(61,189,173,0.4);
+    color: var(--seafoam);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--salt);
+    line-height: 1.12;
+    margin-bottom: 1.4rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--seafoam);
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.65;
+    margin-bottom: 2.2rem;
+    max-width: 580px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--seafoam);
+    color: var(--deep);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(61,189,173,0.4);
+  }
+
+  .btn-primary:hover {
+    background: #4dd0be;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(61,189,173,0.5);
+  }
+
+  .btn-ghost {
+    border: 1.5px solid rgba(255,255,255,0.4);
+    color: var(--salt);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0.9rem 2rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.7);
+  }
+
+  .vsl-placeholder {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px dashed rgba(61,189,173,0.35);
+    border-radius: 8px;
+    padding: 2.5rem;
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+    margin-top: 2.5rem;
+    max-width: 580px;
+  }
+
+  /* ── STATS BAND ── */
+  .stats-band {
+    background: var(--deep);
+    padding: 3.5rem 2.5rem;
+  }
+
+  .stats-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .stat-item {
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s;
+  }
+
+  .stat-item.visible { opacity: 1; transform: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--seafoam);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    margin-top: 0.4rem;
+    line-height: 1.4;
+  }
+
+  /* ── PAIN POINTS ── */
+  .pain-section {
+    padding: 6rem 2.5rem;
+    background: var(--sand);
+  }
+
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--seafoam);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--deep);
+    margin-bottom: 1.5rem;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .pain-card {
+    background: var(--salt);
+    border-radius: 10px;
+    padding: 1.75rem;
+    border-left: 4px solid var(--seafoam);
+    box-shadow: 0 2px 12px rgba(6,30,46,0.07);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s;
+  }
+
+  .pain-card.visible { opacity: 1; transform: none; }
+
+  .pain-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+
+  .pain-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .pain-card p { font-size: 0.92rem; color: #4a5568; line-height: 1.6; }
+
+  /* ── WHY US ── */
+  .why-section {
+    padding: 6rem 2.5rem;
+    background: var(--salt);
+  }
+
+  .why-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .why-image {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(6,30,46,0.18);
+    position: relative;
+  }
+
+  .why-image img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+  }
+
+  .why-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    border: 2px solid rgba(61,189,173,0.25);
+  }
+
+  .why-content .section-h2 { margin-bottom: 1rem; }
+
+  .why-content p { font-size: 1.02rem; color: #4a5568; line-height: 1.7; margin-bottom: 1.5rem; }
+
+  .proof-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .proof-pill {
+    background: var(--mist);
+    border: 1px solid rgba(61,189,173,0.3);
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--tide);
+  }
+
+  /* ── 3 STEPS ── */
+  .steps-section {
+    padding: 6rem 2.5rem;
+    background: var(--ocean);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .steps-section::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(61,189,173,0.12), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .steps-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .steps-inner .section-tag { color: var(--seafoam); }
+  .steps-inner .section-h2 { color: var(--salt); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+    text-align: left;
+  }
+
+  .step-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(61,189,173,0.2);
+    border-radius: 12px;
+    padding: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s;
+  }
+
+  .step-card.visible { opacity: 1; transform: none; }
+
+  .step-num {
+    width: 42px; height: 42px;
+    background: var(--seafoam);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--deep);
+    margin-bottom: 1.2rem;
+  }
+
+  .step-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--salt);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-card p { font-size: 0.92rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+  .steps-cta {
+    margin-top: 3rem;
+    text-align: center;
+  }
+
+  /* ── SOCIAL PROOF ── */
+  .proof-section {
+    padding: 6rem 2.5rem;
+    background: var(--mist);
+  }
+
+  .proof-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial-card {
+    background: var(--salt);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: left;
+    box-shadow: 0 4px 20px rgba(6,30,46,0.07);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s;
+  }
+
+  .testimonial-card.visible { opacity: 1; transform: none; }
+
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; }
+
+  .testimonial-card blockquote {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
+  .testimonial-card cite {
+    font-weight: 600;
+    color: var(--ocean);
+    font-style: normal;
+    font-size: 0.88rem;
+  }
+
+  .partner-logos {
+    margin-top: 3.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .partner-logo {
+    background: var(--salt);
+    border: 1px solid rgba(6,30,46,0.1);
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--tide);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── DONATION SECTION ── */
+  .donate-section {
+    padding: 6rem 2.5rem;
+    background: var(--salt);
+  }
+
+  .donate-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .donate-inner .section-h2 { margin-bottom: 0.75rem; }
+  .donate-inner > p { color: #4a5568; margin-bottom: 2.5rem; font-size: 1.02rem; }
+
+  .amount-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .amount-btn {
+    border: 2px solid var(--seafoam);
+    background: var(--salt);
+    color: var(--tide);
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .amount-btn:hover, .amount-btn.active {
+    background: var(--seafoam);
+    color: var(--deep);
+  }
+
+  .donate-note { font-size: 0.82rem; color: #718096; margin-bottom: 2rem; }
+
+  .btn-donate-main {
+    display: block;
+    background: var(--coral);
+    color: var(--salt);
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 1.1rem 2.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.25s;
+    box-shadow: 0 6px 24px rgba(224,90,58,0.35);
+  }
+
+  .btn-donate-main:hover {
+    background: #c74e30;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(224,90,58,0.45);
+  }
+
+  /* ── FAQ ── */
+  .faq-section {
+    padding: 6rem 2.5rem;
+    background: var(--sand);
+  }
+
+  .faq-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .faq-inner .section-h2 { text-align: center; margin-bottom: 3rem; }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(6,30,46,0.1);
+  }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--deep);
+    padding: 1.25rem 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .faq-q::after {
+    content: '+';
+    font-size: 1.4rem;
+    color: var(--seafoam);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.7;
+  }
+
+  .faq-a p { padding-bottom: 1.25rem; }
+
+  .faq-item.open .faq-a { max-height: 300px; }
+
+  /* ── EMAIL OPT-IN ── */
+  .optin-section {
+    padding: 5rem 2.5rem;
+    background: var(--ocean);
+    text-align: center;
+  }
+
+  .optin-inner {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .optin-inner .section-h2 { color: var(--salt); }
+  .optin-inner p { color: rgba(255,255,255,0.75); margin: 1rem 0 2rem; line-height: 1.65; }
+
+  .optin-form {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .optin-form input {
+    flex: 1;
+    padding: 0.9rem 1.2rem;
+    border: 1.5px solid rgba(61,189,173,0.4);
+    border-radius: 5px;
+    background: rgba(255,255,255,0.06);
+    color: var(--salt);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border 0.2s;
+  }
+
+  .optin-form input::placeholder { color: rgba(255,255,255,0.4); }
+  .optin-form input:focus { border-color: var(--seafoam); }
+
+  .optin-form button {
+    background: var(--seafoam);
+    color: var(--deep);
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    padding: 0.9rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .optin-form button:hover { background: #4dd0be; }
+
+  .optin-note { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    border-top: 1px solid rgba(61,189,173,0.15);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--salt);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--seafoam); }
+
+  .footer-bottom {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ── EMERGENCY BANNER ── */
+  .emergency-bar {
+    background: var(--coral);
+    color: var(--salt);
+    text-align: center;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .emergency-bar a { color: var(--salt); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    header { padding: 0.75rem 1.25rem; }
+    .hero-content { padding: 8rem 1.25rem 4rem; }
+    .why-inner { grid-template-columns: 1fr; }
+    .amount-grid { grid-template-columns: repeat(2, 1fr); }
+    .optin-form { flex-direction: column; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Emergency Bar -->
+<div class="emergency-bar">
+  Marine mammal in distress? Call <a href="tel:18009626625">1-800-9MAMMAL</a> right now &mdash; we're on call 24/7.
+</div>
+
+<!-- Header -->
+<header>
+  <a href="https://www.dolphinrescue.org" class="logo">
+    <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="22" cy="22" r="22" fill="rgba(61,189,173,0.15)"/>
+      <path d="M8 26c2-4 6-8 14-9.5C30 15 36 18 38 22c-3-1-7-0.5-10 2-3 2.5-3.5 7-3.5 7S16 35 8 26z" fill="#3dbdad"/>
+      <path d="M28 24c1.5-1.5 4-2 6-1.5" stroke="#0a3d5c" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="34" cy="20" r="1.5" fill="#0a3d5c"/>
+    </svg>
+    <div class="logo-text">
+      TMMSN
+      <span>Texas Marine Mammal Stranding Network</span>
+    </div>
+  </a>
+  <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=8WKV237ZZUMEL" class="header-cta">Give Monthly</a>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <svg class="wave-bottom" viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#061e2e"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-badge">🐬 Since 1980 &bull; Galveston, TX</div>
+    <h1>Every stranded dolphin <em>deserves a second chance</em> at the ocean.</h1>
+    <p>Join the Tide Keepers — TMMSN's monthly giving community keeping dolphins, whales, and manatees alive along 367 miles of Texas coastline, 24 hours a day.</p>
+    <div class="hero-actions">
+      <a href="#donate" class="btn-primary">Become a Tide Keeper</a>
+      <a href="#why-us" class="btn-ghost">See the impact</a>
+    </div>
+    <div class="vsl-placeholder">
+      📹 [VSL PLACEHOLDER — place your rescue video here. Ideal length: 90–180 seconds. Show a real rescue, a release, the team in action.]
+    </div>
+  </div>
+</section>
+
+<!-- Stats Band -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">45+</div>
+      <div class="stat-label">Years protecting the Texas Gulf Coast</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2,000+</div>
+      <div class="stat-label">Trained volunteers across 6 regions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">367</div>
+      <div class="stat-label">Miles of Texas coastline covered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">On-call rescue, every single day</div>
+    </div>
+  </div>
+</div>
+
+<!-- Pain Points -->
+<section class="pain-section">
+  <div class="section-inner">
+    <div class="section-tag">The Problem</div>
+    <h2 class="section-h2">Every year, hundreds of dolphins and whales strand along our Texas beaches. Most people don't know what to do.</h2>
+    <p style="color:#4a5568; line-height:1.7; font-size:1.02rem;">When a dolphin washes ashore, it's not resting. It's in crisis. And without trained help, fast, the outcome is often fatal. That's why what TMMSN does matters so much, and why your support is so urgent.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">🌊</div>
+        <h3>Strandings happen year-round</h3>
+        <p>Sick, injured, and orphaned marine mammals don't take weekends off. TMMSN responds 365 days a year, rain or shine, hurricane or heat.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">💸</div>
+        <h3>Texas provides zero state funding</h3>
+        <p>Unlike many states, Texas does not fund marine mammal rescue. TMMSN runs entirely on donations, grants, and the generosity of people like you.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🎣</div>
+        <h3>Human activity is a growing threat</h3>
+        <p>Entanglement in fishing gear, boat strikes, and pollution push more animals into crisis each year. Someone has to be there. TMMSN is.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🔬</div>
+        <h3>Science gaps cost lives</h3>
+        <p>Without data from strandings, we can't track what's threatening wild populations. TMMSN's 45-year research archive is irreplaceable for dolphin conservation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section class="why-section" id="why-us">
+  <div class="why-inner">
+    <div class="why-image">
+      <img src="https://images.squarespace-cdn.com/content/v1/5de95a842e569e1111d536de/1582120113134-2R50GUHUULADDDM6X1VF/IMG_0402.jpg" alt="TMMSN team rescuing a marine mammal" loading="lazy">
+    </div>
+    <div class="why-content">
+      <div class="section-tag">Why TMMSN</div>
+      <h2 class="section-h2">The only organization in Texas authorized to rescue stranded marine mammals.</h2>
+      <p>TMMSN is the sole agency licensed under the federal Marine Mammal Protection Act to respond to strandings on the Texas Gulf Coast. When a dolphin needs help, there is no backup plan. There is only TMMSN.</p>
+      <p>Your monthly gift funds the Critical Care Team, the rehabilitation facility in Galveston, the research that shapes national policy, and the education that teaches the next generation to protect these animals.</p>
+      <div class="proof-pills">
+        <span class="proof-pill">Federally authorized since 1980</span>
+        <span class="proof-pill">501(c)(3) verified</span>
+        <span class="proof-pill">Texan By Nature Partner</span>
+        <span class="proof-pill">NMFS Stranding Agreement</span>
+        <span class="proof-pill">Published research in IWC Journal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Steps -->
+<section class="steps-section">
+  <div class="steps-inner">
+    <div class="section-tag">How it works</div>
+    <h2 class="section-h2" style="color:var(--salt)">Three steps to become a Tide Keeper</h2>
+    <p style="color:rgba(255,255,255,0.7); margin-top:1rem; max-width:550px; margin-left:auto; margin-right:auto; line-height:1.65;">You care about the ocean. We make it easy to protect it. Here's what happens when you become a monthly Tide Keeper.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Choose your monthly amount</h3>
+        <p>Pick $15, $50, or $100 per month. Every tier funds real rescue operations, rehabilitation care, and field research. Set it once, change it anytime, cancel whenever you want.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Your gift goes straight to the coast</h3>
+        <p>TMMSN runs lean. Your dollars fund the Critical Care Team's 24/7 response, veterinary care for rehab patients, research boats, and community education that saves future animals.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Watch the ocean change</h3>
+        <p>You'll receive monthly updates on rescues, releases, and research breakthroughs. When a dolphin swims back into Galveston Bay, you helped make that happen.</p>
+      </div>
+    </div>
+    <div class="steps-cta">
+      <a href="#donate" class="btn-primary">Become a Tide Keeper today</a>
+    </div>
+  </div>
+</section>
+
+<!-- Social Proof -->
+<section class="proof-section">
+  <div class="proof-inner">
+    <div class="section-tag">What people say</div>
+    <h2 class="section-h2">Real stories from the people who've seen TMMSN in action</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I called TMMSN when I found a dolphin on the beach near Galveston. They arrived so fast. The professionalism, the care — it blew me away. I became a monthly donor on the spot."</blockquote>
+        <cite>— Local beachgoer, Galveston, TX</cite>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"TMMSN came to our school with their Whales on Wheels program. My students haven't stopped talking about it. These people are genuine heroes for the Gulf."</blockquote>
+        <cite>— Elementary school teacher, Houston area</cite>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I volunteer with TMMSN and I can tell you — every dollar donated goes to the animals. The team is incredible and they couldn't do any of it without community support."</blockquote>
+        <cite>— TMMSN trained volunteer</cite>
+      </div>
+    </div>
+    <div class="partner-logos">
+      <div class="partner-logo">Texan By Nature Partner</div>
+      <div class="partner-logo">NOAA / NMFS</div>
+      <div class="partner-logo">Texas A&amp;M Galveston</div>
+      <div class="partner-logo">USFWS Partner</div>
+      <div class="partner-logo">Smithsonian Network</div>
+    </div>
+  </div>
+</section>
+
+<!-- Donation Section -->
+<section class="donate-section" id="donate">
+  <div class="donate-inner">
+    <div class="section-tag">Become a Tide Keeper</div>
+    <h2 class="section-h2">Your $15 a month keeps a rescue team on call.</h2>
+    <p>Every recurring gift funds 24/7 stranding response, critical rehabilitation care, and the research that protects dolphins for generations. Pick your monthly amount below.</p>
+    <div class="amount-grid">
+      <button class="amount-btn" onclick="setAmount(this)">$15</button>
+      <button class="amount-btn active" onclick="setAmount(this)">$50</button>
+      <button class="amount-btn" onclick="setAmount(this)">$100</button>
+      <button class="amount-btn" onclick="setAmount(this)">Other</button>
+    </div>
+    <div class="donate-note">Tax-deductible · Cancel anytime · Processed securely via PayPal</div>
+    <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=8WKV237ZZUMEL" class="btn-donate-main">
+      Become a Tide Keeper — $50/month
+    </a>
+    <p style="font-size:0.78rem; color:#718096; margin-top:1.2rem;">
+      Prefer a one-time gift? <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=8WKV237ZZUMEL" style="color:var(--tide);">Donate here</a>. Want to give supplies? Check our <a href="https://www.amazon.com/hz/wishlist/ls/OEWYYBD0RF84/ref=nav_wishlist_lists_1" style="color:var(--tide);">Amazon Wish List</a>.
+    </p>
+  </div>
+</section>
+
+<!-- FAQs -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="section-tag" style="text-align:center">Common questions</div>
+    <h2 class="section-h2">Everything you want to know before giving</h2>
+
+    <div class="faq-item">
+      <button class="faq-q">How is my monthly donation used?</button>
+      <div class="faq-a"><p>Your gift directly funds TMMSN's four core programs: rescue (24/7 on-call response across all 6 regions), rehabilitation (veterinary care, food, and round-the-clock monitoring), research (data collection, field surveys, published science), and education (school programs, community outreach, the Whales on Wheels program). TMMSN operates lean and the vast majority of funds go straight to program activities.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Is my donation tax-deductible?</button>
+      <div class="faq-a"><p>Yes. TMMSN is a registered 501(c)(3) nonprofit organization (EIN: 76-0260111). All donations are tax-deductible to the extent allowed by law. You'll receive a receipt for your records after each gift.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Can I cancel my monthly gift anytime?</button>
+      <div class="faq-a"><p>Absolutely. You can cancel, pause, or change your monthly gift at any time with no questions asked. We'd love you to stay with us, but we'll never lock you in or make canceling difficult.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Does TMMSN receive state or government funding?</button>
+      <div class="faq-a"><p>TMMSN receives limited federal grants and no state funding from Texas. That means donors like you are the primary reason TMMSN can respond to strandings around the clock. Your support is not supplemental, it is essential.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">What is a "Tide Keeper" and what do I get as a monthly donor?</button>
+      <div class="faq-a"><p>Tide Keepers are TMMSN's monthly giving community. As a member, you receive monthly impact updates with real rescue stories, exclusive behind-the-scenes access to rehabilitation milestones, and the knowledge that a dedicated rescue team is standing by because of your commitment. Higher tiers receive additional recognition and rewards.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">What happens to a dolphin or whale after TMMSN rescues it?</button>
+      <div class="faq-a"><p>After rescue, the animal is transported to TMMSN's rehabilitation center in Galveston, TX where it receives intensive veterinary care. The primary goal is always release back to the wild. Animals that meet NMFS release standards are returned to the ocean, often with satellite tracking devices so TMMSN can monitor their recovery. Animals unable to survive in the wild are transferred to accredited permanent care facilities.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">How is TMMSN different from other marine conservation groups?</button>
+      <div class="faq-a"><p>TMMSN is the only organization in Texas authorized under the federal Marine Mammal Protection Act to handle stranded marine mammals. There is no other backup network on the Texas Gulf Coast. TMMSN also uniquely combines hands-on rescue and rehabilitation with peer-reviewed scientific research, contributing findings to the Smithsonian and the IWC Journal of Cetacean Research.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Can I volunteer with TMMSN instead of or in addition to donating?</button>
+      <div class="faq-a"><p>Yes! TMMSN actively trains volunteers across all 6 regions. Volunteers support rescue responses, rehabilitation care, research, necropsies, and education programs. You must be 18 or older and complete a training program. TMMSN holds 1-2 training sessions per year. Visit dolphinrescue.org/volunteer to apply.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">Can my company or organization support TMMSN?</button>
+      <div class="faq-a"><p>Yes, TMMSN welcomes corporate partnerships, matching gift programs, and in-kind donations of equipment and supplies. Contact TMMSN directly at dolphinrescue.org/contact to discuss partnership opportunities. Donating supplies directly from the Amazon Wish List is another great way businesses can help.</p></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q">How will I know my donation is making a difference?</button>
+      <div class="faq-a"><p>Monthly Tide Keepers receive regular email updates featuring real rescue case stories, rehabilitation progress reports, and research findings. You'll see the animals your gift helped rescue and the science your support is making possible. TMMSN also shares updates on social media at @tmmsn.dolphin.rescue so you can follow along anytime.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Email Opt-in -->
+<section class="optin-section">
+  <div class="optin-inner">
+    <div class="section-tag" style="color:var(--seafoam)">Stay connected</div>
+    <h2 class="section-h2">Not ready to give? Stay close to the coast.</h2>
+    <p>Join our list and receive real rescue stories, dolphin research updates, and behind-the-scenes moments from the TMMSN team. No fluff. Just the ocean.</p>
+    <div class="optin-form">
+      <input type="email" placeholder="Your email address">
+      <button type="submit">Count me in</button>
+    </div>
+    <div class="optin-note">Unsubscribe anytime. We respect your inbox.</div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">Texas Marine Mammal Stranding Network</div>
+  <div class="footer-sub">
+    4700 Avenue U, Galveston, TX 77551 &bull; 1-800-9MAMMAL<br>
+    501(c)(3) nonprofit &bull; EIN: 76-0260111 &bull; NMFS Permit No. 14450
+  </div>
+  <div class="footer-links">
+    <a href="https://www.dolphinrescue.org">Home</a>
+    <a href="https://www.dolphinrescue.org/rescue">Rescue</a>
+    <a href="https://www.dolphinrescue.org/rehabilitation">Rehabilitation</a>
+    <a href="https://www.dolphinrescue.org/research">Research</a>
+    <a href="https://www.dolphinrescue.org/education">Education</a>
+    <a href="https://www.dolphinrescue.org/volunteer">Volunteer</a>
+    <a href="https://www.dolphinrescue.org/donate-1">Donate</a>
+    <a href="https://www.dolphinrescue.org/contact">Contact</a>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Texas Marine Mammal Stranding Network. All rights reserved. Marine mammal photographs collected under NMFS authorization.
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.stat-item, .pain-card, .step-card, .testimonial-card').forEach(el => observer.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Amount buttons
+  function setAmount(btn) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const label = btn.textContent;
+    const donateBtn = document.querySelector('.btn-donate-main');
+    if (label !== 'Other') {
+      donateBtn.textContent = `Become a Tide Keeper — ${label}/month`;
+    } else {
+      donateBtn.textContent = 'Become a Tide Keeper — choose your amount';
+    }
+  }
+</script>
+</body>
+</html>
